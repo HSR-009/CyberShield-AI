@@ -1,54 +1,112 @@
+
 # CyberShield AI — Scam & Fraud Risk Analyzer
 
-## 📌 Description
+## Overview
 
-CyberShield AI is a full-stack web app that scores user-submitted messages (SMS, email, chat) for scam/fraud risk. Instead of a single keyword blocklist, it uses a rule-based, multi-category detection engine that recognizes patterns like authority impersonation, fake bank alerts, lottery scams, and OTP phishing — and tells the difference between a message that merely *mentions* an OTP and one that's actively trying to phish it.
+CyberShield AI is an experimental cybersecurity web application developed for a Google Developer Groups (GDG) event to explore digital fraud detection and security awareness.
 
-## 🛠️ Features
+The objective was to understand how suspicious messages, phishing attempts, and social engineering patterns could be identified through automated text analysis and risk scoring.
 
-- **Multi-category detection engine** — scores messages across categories (authority impersonation, bank alerts, lottery scams, OTP phishing, etc.) rather than relying on a single flat rule set.
-- **Context-aware scoring** — escalates risk severity based on keyword *co-occurrence*, so an informational OTP message ("Your OTP is 1234, do not share it") isn't flagged the same way as an active phishing attempt asking the user to share that OTP.
-- **Authentication** — JWT-based auth with bcrypt password hashing and HTTP-only cookie sessions; a guest mode is available for trying the tool without an account.
-- **Access control** — the analysis dashboard is protected from unauthenticated access at the routing level, not just hidden in the UI.
-- **Per-user history** — every analyzed message is logged per user, with a dashboard to review past messages alongside their computed risk scores.
+The project represents an early-stage proof of concept rather than a complete fraud detection solution. The current implementation uses a rule-based detection engine. AI/ML integration was not implemented.
 
-## 🧱 Tech Stack
+## Features
 
-Node.js · Express · JWT · bcrypt · HTML/CSS/JS
+- Rule-based scam and fraud detection
+- Keyword and contextual pattern analysis
+- Risk scoring based on predefined security indicators
+- Detection of common phishing and social engineering patterns
+- Security recommendations based on calculated risk levels
+- JWT-based authentication
+- Password hashing using bcrypt
+- Guest access for demonstration
+- Per-user analysis history containing timestamps, categories, and risk scores
 
-## ⚙️ How It Works
+## Tech Stack
 
-1. A user submits a message (pasted text) through the web UI.
-2. The backend runs the message through the detection engine, which checks for category-specific keyword patterns and their co-occurrence.
-3. A risk score is computed based on which categories matched and how strongly, distinguishing informational mentions from active phishing language.
-4. The result — score, matched category, and a short explanation — is returned to the UI and logged against the user's account for later review.
+| Component | Technology |
+|-----------|------------|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Authentication | JWT, bcrypt |
+| Data Storage | Local JSON and log files |
+| Detection Engine | Rule-based JavaScript logic |
+| Deployment | Render |
 
-## 🚀 Usage
+## How It Works
 
-> Adjust paths/commands below to match your actual entrypoint and env variable names in the repo.
+1. The user submits a potentially suspicious message.
+2. The detection engine checks for predefined keywords and combinations of security indicators.
+3. A heuristic risk score is calculated.
+4. The application displays the detected category, risk score, and suggested precautions.
+5. Analysis metadata is recorded in the user's history.
+
+## Installation and Usage
+
+Clone the repository:
 
 ```bash
-# 1. Clone the repo
 git clone https://github.com/HSR-009/CyberShield-AI.git
 cd CyberShield-AI
+```
 
-# 2. Install dependencies
+Install dependencies:
+
+```bash
 npm install
+```
 
-# 3. Configure environment variables (JWT secret, port, etc.)
-cp .env.example .env
-# edit .env with your values
+Configure a strong JWT secret as an environment variable.
 
-# 4. Run the server
+Linux/macOS:
+
+```bash
+export JWT_SECRET="replace-with-a-strong-random-secret"
+```
+
+Windows PowerShell:
+
+```powershell
+$env:JWT_SECRET="replace-with-a-strong-random-secret"
+```
+
+Start the application:
+
+```bash
 npm start
 ```
 
-Then open `http://localhost:3000` (or your configured port) in the browser. Use guest mode to try it without creating an account, or sign up to save your analysis history.
+Open the application at:
 
-## Website's URL
+http://localhost:3000
+
+## Live Demo
 
 https://cybershield-ai-c47m.onrender.com/
 
-## 🔒 Notes
+## Learning Outcomes
 
-This is a learning/portfolio project demonstrating rule-based fraud detection and secure auth patterns. Detection is heuristic/rule-based (not ML-based), so it should be treated as a proof of concept rather than production-grade fraud detection.
+- Understanding common phishing and social engineering patterns
+- Translating security indicators into rule-based detection logic
+- Developing a full-stack web application
+- Implementing authentication and protected API endpoints
+- Working with backend logging and user-specific data
+- Deploying a web application on a cloud platform
+- Understanding the limitations of heuristic security detection
+
+## Limitations
+
+- Detection relies on predefined keywords and conditional rules.
+- No trained AI or machine learning model is implemented.
+- Detection performance has not been formally evaluated against a labelled dataset.
+- False positives and false negatives are possible.
+- Local file-based storage is intended for prototype use.
+- Risk scores are heuristic estimates, not verified probabilities of fraud.
+- The application should not be relied upon for real-world security decisions.
+
+## Project Status
+
+**Experimental Prototype — Learning and Event Project**
+
+This repository preserves the implementation developed during an early exploration of automated fraud detection and full-stack cybersecurity development.
+
+It is maintained as a record of practical learning and experimentation, rather than an actively developed or production-ready security product.
